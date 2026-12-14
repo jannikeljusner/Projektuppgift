@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Sidtitel -->
+    <title>Kontakta Oss</title>
+
+    <!-- Ladda typsnitten Cormorant Garamond (rubriker) och Plus Jakarta Sans (brödtext) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Öppna meny"
+          aria-expanded="false"
+          aria-controls="huvudmeny"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+
+        <a
+          href="index.html"
+          class="brand-logo"
+          aria-label="Tass i Balans – startsida"
+        >
+          TASS I BALANS
+        </a>
+
+        <!-- Varukorg -->
+        <a href="varukorg.html" class="cart-link" aria-label="Varukorg">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-count" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- På mobil visas menyn i skogsgrönt helskärmsläge när JS sätter .active; på desktop visas länkarna i rad -->
+      <nav class="nav-menu" id="huvudmeny" aria-label="Huvudmeny">
+        <ul>
+          <!-- Meny -->
+          <li><a href="index.html" aria-current="page">Kontakt</a></li>
+          <li><a href="produkter.html">Produkter</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li class="nav-cart-item">
+            <a href="varukorg.html">Varukorg (2)</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- ÄNDRA: Sidans unika sektioner placeras här, uppifrån och ner -->
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-block">
+          <p class="footer-logo">TASS I BALANS</p>
+          <p class="footer-copy">&copy; 2026 TASS I BALANS</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">UTFORSKA</h2>
+          <ul>
+            <!-- ÄNDRA: Kontrollera att filnamnen matchar dina faktiska HTML-filer -->
+            <li><a href="produkter.html">PRODUKTER</a></li>
+            <li><a href="om-oss.html">OM OSS</a></li>
+            <li><a href="kontakt.html">KUNDTJÄNST &amp; KONTAKT</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">INFORMATION</h2>
+          <ul>
+            <li><a href="kopvillkor.html">KÖPVILLKOR &amp; ÅNGERRÄTT</a></li>
+            <li><a href="integritetspolicy.html">INTEGRITETSPOLICY</a></li>
+            <li>
+              <a href="tillganglighet.html">TILLGÄNGLIGHETSREDOGÖRELSE</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sociala Medier Länkar -->
+        <div class="footer-col footer-social">
+          <h2 class="footer-heading">FÖLJ OSS</h2>
+          <ul class="social-links">
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på Facebook"
+              >
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på Instagram"
+              >
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på YouTube"
+              >
+                YouTube
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

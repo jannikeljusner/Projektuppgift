@@ -1,0 +1,337 @@
+/* =========================================
+   1. VARIABLER FRÅN GRAFISK PROFIL
+   ========================================= */
+:root {
+  --bg-page: #f7f5f2; /* Ljus linne – Bakgrund */
+  --bg-surface: #ece8e1; /* Varm sand – Kort & ytor */
+  --accent-forest: #2c3a35; /* Skogsgrön – Primära knappar & öppen mobilmeny */
+  --text-main: #1e1d1b; /* Mörk kol – Text & rubriker */
+  --text-muted: #6e6a65; /* Varm grå – Sekundär text & ramar */
+  --accent-gold: #c49a6c; /* Mjuk guld – Subtil accent */
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================
+   2. GRUNDREGLER (MOBILE FIRST)
+   ========================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  font-size: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px brödtext */
+  line-height: 1.5; /* 150% radavstånd */
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3,
+.brand-logo,
+.footer-logo {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 2rem; /* 32px på mobil */
+}
+
+h2 {
+  font-size: 1.5rem; /* 24px på mobil */
+}
+
+h3 {
+  font-size: 1.375rem; /* 22px kortrubrik */
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+:focus-visible {
+  outline: 0.1875rem solid var(--accent-forest);
+  outline-offset: 0.1875rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -624.9375rem;
+  top: 0.5rem;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  font-weight: 600;
+  padding: 0.75em 1.25em;
+  border: 0.0625rem solid var(--text-main);
+  z-index: 2000;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* =========================================
+   3. HEADER & MOBILMENY (MOBILE FIRST)
+   ========================================= */
+.site-header {
+  background-color: var(--bg-page);
+  border-bottom: 0.0625rem solid var(--bg-surface);
+  position: relative;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  min-height: 4rem;
+}
+
+.brand-logo {
+  font-size: 1.25rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--text-main);
+  text-align: center;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3125rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.hamburger .bar {
+  width: 1.375rem;
+  height: 0.09375rem;
+  background-color: var(--text-main);
+}
+
+.cart-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 1.125rem;
+}
+
+/* Mobilmeny: dold som standard, skogsgrön helskärmslista när .active är aktiv */
+.nav-menu {
+  display: none;
+}
+
+.nav-menu.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 4rem 0 0 0;
+  background-color: var(--accent-forest);
+  padding: 2rem 1.5rem;
+  z-index: 90;
+}
+
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.nav-menu a {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--bg-page);
+  text-decoration: none;
+}
+
+.nav-menu a[aria-current="page"] {
+  border-bottom: 0.0625rem solid var(--accent-gold);
+}
+
+/* =========================================
+   4. MAIN-RAM & FOOTER (MOBILE FIRST)
+   ========================================= */
+main {
+  flex: 1;
+  width: 100%;
+}
+
+.site-footer {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  padding: 2.5rem 1.25rem;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 75rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2rem;
+}
+
+.footer-logo {
+  font-size: 1.5rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.footer-copy {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.site-footer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer a {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+/* Mobile first: centrerat i kolumnen */
+.social-links {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* =========================================
+   5. DESKTOP MEDIA QUERY (Från 48rem = 768px)
+   ========================================= */
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 3rem; /* 48px på desktop */
+  }
+
+  h2 {
+    font-size: 2rem; /* 32px på desktop */
+  }
+
+  .hamburger,
+  .nav-cart-item {
+    display: none;
+  }
+
+  .header-inner {
+    max-width: 75rem;
+    margin: 0 auto;
+    padding: 1.25rem 2rem;
+  }
+
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 2rem;
+  }
+
+  .header-inner {
+    flex: 1;
+    padding-inline: 0;
+  }
+
+  .nav-menu,
+  .nav-menu.active {
+    display: block;
+    position: static;
+    background-color: transparent;
+    padding: 0;
+  }
+
+  .nav-menu ul {
+    flex-direction: row;
+    gap: 2rem;
+  }
+
+  .nav-menu a {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--text-main);
+  }
+
+  .site-footer {
+    padding: 3.5rem 2rem;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .site-footer ul {
+    align-items: flex-start;
+  }
+
+  /* Desktop (från 48rem = 768px): linjerat mot vänster precis som övriga footer-kolumner */
+  @media (min-width: 48rem) {
+    .social-links {
+      justify-content: flex-start;
+    }
+  }
+}
