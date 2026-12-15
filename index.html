@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Hem -->
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <title>Tass i Balans – Hållbar rörelse för hund</title>
 
     <!-- Ladda typsnitten Cormorant Garamond (rubriker) och Plus Jakarta Sans (brödtext) -->
@@ -50,7 +50,6 @@
       <!-- På mobil visas menyn i skogsgrönt helskärmsläge när JS sätter .active; på desktop visas länkarna i rad -->
       <nav class="nav-menu" id="huvudmeny" aria-label="Huvudmeny">
         <ul>
-          <!-- Meny -->
           <li><a href="index.html" aria-current="page">Hem</a></li>
           <li><a href="produkter.html">Produkter</a></li>
           <li><a href="om-oss.html">Om oss</a></li>
@@ -65,40 +64,196 @@
     </header>
 
     <main id="main-content">
-      <main id="main-content">
-        <!-- HERO-SEKTION -->
-        <section class="hero" aria-labelledby="hero-heading">
-          <div class="hero-inner">
-            <div class="hero-content">
-              <p class="hero-eyebrow">Balans &amp; kroppskontroll för hund</p>
-              <h1 id="hero-heading">Stärk din hund inifrån – i lugn och ro</h1>
-              <p class="hero-text">
-                Genomtänkta träningsredskap och tydliga övningar som bygger
-                styrka, koordination och självförtroende hemma på
-                vardagsrumsgolvet.
-              </p>
-              <div class="hero-actions">
-                <a href="produkter.html" class="btn btn-primary"
-                  >Utforska sortimentet</a
-                >
-                <a href="om-oss.html" class="btn btn-secondary">Om oss</a>
-              </div>
-            </div>
-            <!-- Herobild -->
-            <div class="hero-media">
-              <picture>
-                <source srcset="images/hero.webp" type="image/webp" />
-                <img
-                  src="images/hero.jpg"
-                  alt="Färgglada balansdiskar liggandes på varandra"
-                  width="800"
-                  height="600"
-                />
-              </picture>
-            </div>
+      <!-- Sektion 1: Hero -->
+      <section class="hero" aria-labelledby="hero-heading">
+        <!-- <picture> används i stället för CSS background-image för att ge stöd för WebP, fallback och alt-text -->
+        <picture class="hero-bg">
+          <source srcset="images/hero.webp" type="image/webp" />
+          <img
+            src="images/hero.jpg"
+            alt="Färgglada balansdiskar liggandes på varandra"
+            width="1440"
+            height="600"
+          />
+        </picture>
+
+        <div class="hero-inner">
+          <div class="hero-content">
+            <h1 id="hero-heading">Hållbar rörelse inifrån och ut</h1>
+            <p>Utvalda redskap för hundens styrka, balans och välmående.</p>
+            <a href="produkter.html" class="btn btn-primary">
+              Utforska redskap <span aria-hidden="true">&rarr;</span>
+            </a>
           </div>
-        </section>
-      </main>
+        </div>
+      </section>
+
+      <!-- Sektion 2: Utvalda redskap -->
+      <section class="featured-section" aria-labelledby="featured-heading">
+        <div class="section-inner">
+          <h2 id="featured-heading">Utvalda redskap</h2>
+
+          <div class="card-grid">
+            <!-- Produkt 1 -->
+            <article class="card">
+              <a href="produkt-balansdisk.html" class="card-img-link">
+                <picture>
+                  <source srcset="images/disk-frilagd.webp" type="image/webp" />
+                  <!-- PNG används som fallback i stället för JPG eftersom PNG stödjer genomskinlig bakgrund -->
+                  <img
+                    src="images/disk-frilagd.png"
+                    alt="Stor orange balansdisk med halkfri nopprig yta"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-balansdisk.html">Stor Balansdisk</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">549 kr</p>
+                  <!-- Anropar addToBasket() i webshop.js -->
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-001',
+                        'Stor Balansdisk',
+                        549,
+                        'images/disk-frilagd.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 2 -->
+            <article class="card">
+              <a href="produkt-balanspoddar.html" class="card-img-link">
+                <picture>
+                  <source
+                    srcset="images/balansdiskar-ovanifran.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="images/balansdiskar-ovanifran.png"
+                    alt="Fyra balanspoddar i rött, blått, gult och grönt"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-balanspoddar.html">Balanspoddar</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">249 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-002',
+                        'Balanspoddar',
+                        249,
+                        'images/poddar-frilagd.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 3 -->
+            <article class="card">
+              <a href="produkt-traningsmatta.html" class="card-img-link">
+                <picture>
+                  <source
+                    srcset="images/matta-upprullad.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="images/matta-upprullad.png"
+                    alt="Ihoprullad halkfri träningsmatta i dämpad rosa ton"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-traningsmatta.html">Träningsmatta</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">349 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-003',
+                        'Träningsmatta',
+                        349,
+                        'images/matta-frilagd.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sektion 3: Varför balansträning? -->
+      <section class="info-section" aria-labelledby="why-heading">
+        <div class="info-box">
+          <div class="info-media">
+            <picture>
+              <source
+                srcset="images/varfor-balanstraning.webp"
+                type="image/webp"
+              />
+              <img
+                src="images/varfor-balanstraning.jpg"
+                alt="Närbild på hundtass som greppar en orange balansdisk"
+                width="600"
+                height="400"
+              />
+            </picture>
+          </div>
+          <div class="about-text">
+            <h2 id="why-heading">Varför balansträning?</h2>
+            <p>
+              Rätt balansträning stärker hunden inifrån och ut. Det är ett
+              roligt och skonsamt sätt att bygga styrka, koordination och
+              självförtroende hemma.
+            </p>
+            <a href="om-oss.html" class="btn btn-outline">Om oss</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bekräftelseruta: dold som standard, webshop.js lägger till klassen .visible i 3 sek vid köp.
+     aria-live="polite" gör att skärmläsare läser upp meddelandet automatiskt. -->
+      <div id="notify" role="status" aria-live="polite"></div>
     </main>
 
     <footer class="site-footer">
@@ -111,7 +266,6 @@
         <div class="footer-col">
           <h2 class="footer-heading">UTFORSKA</h2>
           <ul>
-            <!-- ÄNDRA: Kontrollera att filnamnen matchar dina faktiska HTML-filer -->
             <li><a href="produkter.html">PRODUKTER</a></li>
             <li><a href="om-oss.html">OM OSS</a></li>
             <li><a href="kontakt.html">KUNDTJÄNST &amp; KONTAKT</a></li>

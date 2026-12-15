@@ -1,5 +1,5 @@
 /* =========================================
-1. VARIABLER FRÅN GRAFISK PROFIL
+   1. VARIABLER FRÅN GRAFISK PROFIL
    ========================================= */
 :root {
   --bg-page: #f7f5f2; /* Ljus linne – Bakgrund */
@@ -14,7 +14,7 @@
 }
 
 /* =========================================
-2. GRUNDREGLER (MOBILE FIRST)
+   2. GRUNDREGLER (MOBILE FIRST)
    ========================================= */
 * {
   margin: 0;
@@ -89,7 +89,7 @@ img {
 }
 
 /* =========================================
-3. HEADER & MOBILMENY (MOBILE FIRST)
+   3. HEADER & MOBILMENY (MOBILE FIRST)
    ========================================= */
 .site-header {
   background-color: var(--bg-page);
@@ -188,7 +188,7 @@ img {
 }
 
 /* =========================================
-4. MAIN-RAM & FOOTER (MOBILE FIRST)
+   4. MAIN-RAM & FOOTER (MOBILE FIRST)
    ========================================= */
 main {
   flex: 1;
@@ -266,20 +266,20 @@ main {
 }
 
 /* =========================================
-   KNAPPAR & HERO (MOBILE FIRST)
+   5. KNAPPAR & VARUKORGSNOTIS (MOBILE FIRST)
    ========================================= */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   min-height: 2.75rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.625rem 1.375rem;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 500;
   text-decoration: none;
+  border-radius: 0.375rem;
   border: 0.0625rem solid var(--accent-forest);
   cursor: pointer;
   transition:
@@ -298,21 +298,181 @@ main {
   border-color: var(--text-main);
 }
 
-.btn-secondary {
+.btn-outline {
   background-color: transparent;
   color: var(--text-main);
+  border-color: var(--text-muted);
 }
 
-.btn-secondary:hover {
-  background-color: var(--bg-surface);
+.btn-outline:hover {
+  background-color: var(--accent-forest);
+  border-color: var(--accent-forest);
+  color: var(--bg-page);
+}
+/* Varukorgsnotis: dold som standard och fäst (position: fixed) nere i högra hörnet vid skroll */
+#notify {
+  display: none;
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background-color: var(--accent-forest);
+  color: var(--bg-page);
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.375rem;
+  box-shadow: 0 0.5rem 1.5rem rgba(30, 29, 27, 0.2);
+  z-index: 150;
+}
+/* Klassen .visible läggs till automatiskt av webshop.js i 3 sekunder när en vara läggs i korgen */
+#notify.visible {
+  display: block;
 }
 
+/* =========================================
+   6. STARTSIDA: HERO, KORT & INFO-SEKTION
+   ========================================= */
+/* position: relative gör att .hero-bg och ::after kan positioneras relativt denna sektion */
 .hero {
-  background-color: var(--bg-surface);
-  padding: 2.5rem 1.25rem;
+  position: relative;
+  min-height: 24rem;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--bg-page);
+}
+
+/* Mörk toning (overlay) mellan bilden (z-index: 0) och texten (z-index: 2) för hög läsbarhet */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(30, 29, 27, 0.62) 0%,
+    rgba(30, 29, 27, 0.3) 65%,
+    rgba(30, 29, 27, 0.1) 100%
+  );
+  z-index: 1;
+}
+/* Lägger <picture>-bilden bakom textinnehållet och sträcker ut den över hela ytan */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.hero-content {
+  max-width: 26rem;
+}
+
+.hero-content h1 {
+  margin-bottom: 0.875rem;
+}
+
+.hero-content p {
+  margin-bottom: 1.5rem;
+}
+
+/* Utvalda redskap */
+.featured-section {
+  padding: 3rem 1.25rem;
+}
+
+.section-inner {
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.featured-section h2 {
+  margin-bottom: 1.75rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.card {
+  border: 0.0625rem solid var(--text-muted);
+  background-color: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-img-link {
+  display: block;
+  background-color: var(--bg-page);
+  border-bottom: 0.0625rem solid var(--text-muted);
+}
+
+.card-img-link img {
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  object-fit: contain;
+  padding: 1.25rem;
+  filter: drop-shadow(0 0.5rem 0.75rem rgba(30, 29, 27, 0.12));
+}
+
+.card-content {
+  padding: 1.125rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.card-content h3 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.card-content h3 a {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.card-content h3 a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.card-price {
+  font-size: 0.9375rem;
+  color: var(--text-main);
+}
+
+/* Varför balansträning? */
+.info-section {
+  background-color: var(--bg-surface);
+  padding: 3rem 1.25rem;
+  margin-bottom: 3rem;
+}
+
+.info-box {
   max-width: 75rem;
   margin: 0 auto;
   display: flex;
@@ -320,42 +480,29 @@ main {
   gap: 2rem;
 }
 
-.hero-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 0.75rem;
-}
-
-.hero-content h1 {
-  margin-bottom: 1rem;
-}
-
-.hero-text {
-  color: var(--text-main);
-  max-width: 34rem;
-  margin-bottom: 1.75rem;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.875rem;
-}
-
-.hero-media img {
+.info-media img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-  border-radius: 0.25rem;
+}
+
+.about-text {
+  text-align: center;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.about-text h2 {
+  margin-bottom: 0.875rem;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
 }
 
 /* =========================================
-5. DESKTOP MEDIA QUERY (Från 48rem = 768px)
+   7. DESKTOP MEDIA QUERY (Från 48rem = 768px)
    ========================================= */
-
 @media (min-width: 48rem) {
   h1 {
     font-size: 3rem; /* 48px på desktop */
@@ -411,6 +558,35 @@ main {
     margin-left: 1.5rem;
   }
 
+  .hero {
+    min-height: 30rem;
+  }
+
+  .hero-inner {
+    padding: 4.5rem 2rem;
+  }
+
+  .featured-section {
+    padding: 4.5rem 2rem;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .info-section {
+    padding: 4.5rem 2rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .info-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3.5rem;
+  }
+
   .site-footer {
     padding: 3.5rem 2rem;
   }
@@ -429,15 +605,4 @@ main {
   .social-links {
     justify-content: flex-start;
   }
-}
-
-.hero {
-  padding: 4.5rem 2rem;
-}
-
-.hero-inner {
-  display: grid;
-  grid-template-columns: 1fr 1.1fr;
-  align-items: center;
-  gap: 3.5rem;
 }
