@@ -68,29 +68,33 @@
     <main id="main-content">
       <div class="section-inner product-page">
         <!-- 1. Brödsmulor (Breadcrumb) -->
-         <nav class="breadcrumb" aria-label="Brödsmulor">
+        <nav class="breadcrumb" aria-label="Brödsmulor">
           <ol>
             <li><a href="index.html">Hem</a></li>
             <li><a href="produkter.html">Produkter</a></li>
             <li aria-current="page">Stor Balansdisk</li>
           </ol>
         </nav>
-<!-- 2. Tvåkolumnslayout för produktbild och produktinfo -->
-<div class="product-detail">
-<!-- Vänster kolumn: Bildspel / galleri -->
- <div class="product-gallery">
-    <div class="gallery-main">
-<!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
- <img
- id="main-product-image"
- src="images/disk-frilagd.webp"
- alt="Stor orange balansdisk med halkfri nopprig yta"
+        <!-- 2. Tvåkolumnslayout för produktbild och produktinfo -->
+        <div class="product-detail">
+          <!-- Vänster kolumn: Bildspel / galleri -->
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
+              <img
+                id="main-product-image"
+                src="images/disk-frilagd.webp"
+                alt="Stor orange balansdisk med halkfri nopprig yta"
                 width="600"
                 height="600"
               />
             </div>
             <!-- 3 klickbara miniatyrbilder -->
-            <div class="gallery-thumbs" role="group" aria-label="Välj produktbild">
+            <div
+              class="gallery-thumbs"
+              role="group"
+              aria-label="Välj produktbild"
+            >
               <button
                 type="button"
                 class="thumb-btn active"
@@ -136,8 +140,8 @@
                 />
               </button>
             </div>
-    </div>
-<!-- Höger kolumn: Produktinfo, köp & specifikationer -->
+          </div>
+          <!-- Höger kolumn: Produktinfo, köp & specifikationer -->
           <div class="product-info">
             <h1>Stor Balansdisk</h1>
             <p class="product-price">549 kr</p>
@@ -211,7 +215,7 @@
           </div>
         </div>
         <!-- Slut på .product-detail -->
-         <!-- 3. Produktfilm -->
+        <!-- 3. Produktfilm -->
         <section class="product-video-section" aria-labelledby="video-heading">
           <h2 id="video-heading">Se hur produkten kan användas</h2>
           <p class="video-intro">
@@ -227,8 +231,8 @@
               width="960"
               height="540"
             >
-              <source src="video/balansdisk-video.webm" type="video/webm" />
-              <source src="video/balansdisk-video.mp4" type="video/mp4" />
+              <source src="videos/balansdisk-video.webm" type="video/webm" />
+              <source src="videos/balansdisk-video.mp4" type="video/mp4" />
               Din webbläsare har tyvärr inte stöd för videouppspelning.
             </video>
           </div>
@@ -238,7 +242,6 @@
 
       <!-- Bekräftelseruta vid köp (samma som på startsida och produktsida) -->
       <div id="notify" role="status" aria-live="polite"></div>
-    </main>
     </main>
 
     <footer class="site-footer">

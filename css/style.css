@@ -67,6 +67,16 @@ img {
   display: block;
 }
 
+/* Optimal radlängd (max 60 tecken) för all löpande brödtext på hela webbplatsen */
+.hero-content p,
+.page-intro,
+.about-text,
+.product-description p,
+.product-specs ul,
+.video-intro {
+  max-width: 60ch;
+}
+
 :focus-visible {
   outline: 0.1875rem solid var(--accent-forest);
   outline-offset: 0.1875rem;
@@ -488,7 +498,7 @@ main {
 
 .about-text {
   text-align: center;
-  max-width: 28rem;
+  max-width: 60ch
   margin: 0 auto;
 }
 
@@ -547,6 +557,232 @@ main {
   background-color: var(--accent-forest);
   border-color: var(--accent-forest);
   color: var(--bg-page);
+}
+
+/* =========================================
+   PRODUKTDETALJSIDA: BRÖDSMULOR & GALLERI
+   ========================================= */
+.product-page {
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+/* Brödsmulor (Hem / Produkter / Stor Balansdisk) */
+.breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Lägger till ett snedstreck (/) efter varje länk utom den sista */
+.breadcrumb li:not(:last-child)::after {
+  content: "/";
+  margin: 0 0.5rem;
+}
+
+.breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--text-main);
+  text-decoration: underline;
+}
+
+/* Tvåkolumnsbehållare (1 kolumn på mobil, ändras till 2 kolumner på desktop) */
+.product-detail {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+/* Stora huvudbilden i galleriet */
+.gallery-main {
+  background-color: var(--bg-surface);
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.gallery-main img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  padding: 1rem;
+}
+
+/* De 3 klickbara miniatyrbilderna under huvudbilden */
+.gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.thumb-btn {
+  min-height: 2.75rem;
+  padding: 0.25rem;
+  background-color: var(--bg-surface);
+  border: 0.125rem solid transparent;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.thumb-btn:hover,
+.thumb-btn.active {
+  border-color: var(--accent-forest);
+}
+
+.thumb-btn img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 0.25rem;
+}
+
+/* =========================================
+   PRODUKTDETALJSIDA: INFO, KÖP & VIDEO
+   ========================================= */
+.product-info h1 {
+  margin-bottom: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--accent-forest);
+  margin-bottom: 1.25rem;
+}
+
+.product-description p {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+/* Rad med lagerstatus till vänster och antalväljare till höger */
+.purchase-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 0.0625rem solid var(--text-muted);
+  border-bottom: 0.0625rem solid var(--text-muted);
+}
+
+.stock-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Den lilla gröna pricken bredvid "I lager" */
+.stock-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--accent-forest);
+}
+
+/* Etikett + antalväljare (- 1 +) */
+.quantity-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quantity-label {
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.quantity-control {
+  display: inline-flex;
+  align-items: center;
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.375rem;
+  background-color: var(--bg-surface);
+}
+
+.qty-btn {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  background: transparent;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background-color: var(--bg-page);
+}
+
+#qty-value {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+/* Gör köpknappen 100 % bred på produktsidan */
+.btn-full {
+  width: 100%;
+}
+
+/* Specifikationer */
+.product-specs {
+  margin-top: 2rem;
+}
+
+.product-specs h2 {
+  font-size: 1.375rem;
+  margin-bottom: 0.75rem;
+}
+
+.product-specs ul {
+  padding-left: 1.25rem;
+  line-height: 1.7;
+}
+
+/* Produktfilm längst ned */
+.product-video-section {
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 0.0625rem solid var(--text-muted);
+}
+
+.product-video-section h2 {
+  margin-bottom: 0.5rem;
+}
+
+.video-intro {
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  max-width: 60ch;
+}
+
+.video-wrapper {
+  max-width: 52rem;
+  border-radius: 0.375rem;
+  overflow: hidden;
+  background-color: var(--text-main);
+}
+
+.video-wrapper video {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 /* =========================================
@@ -657,5 +893,41 @@ main {
 
   .page-header {
     padding: 4rem 2rem 2rem;
+  }
+
+  /* Produktsida: 2 kolumner utan tomt glapp + optimal radlängd på 60ch */
+  .product-page {
+    padding-top: 2.5rem;
+    padding-bottom: 4.5rem;
+  }
+
+  .breadcrumb,
+  .product-detail {
+    max-width: 62rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .product-detail {
+    grid-template-columns: minmax(18rem, 25rem) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  /* Centrera videosektionen, texten och spelaren på desktop */
+  .product-video-section {
+    text-align: center;
+  }
+
+  .video-intro {
+    margin: 0 auto 1.5rem;
+  }
+
+  .video-wrapper {
+    margin: 0 auto;
+  }
+  /* Gör galleriet mer kompakt på desktop så att hela huvudbilden och miniatyrerna syns samtidigt */
+  .product-gallery {
+    max-width: 25rem;
   }
 }

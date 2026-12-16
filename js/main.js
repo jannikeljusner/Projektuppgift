@@ -9,53 +9,120 @@ if (hamburger) {
   hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("active");
     navMenu.classList.toggle("active");
-
-    // Uppdatera aria-attribut så skärmläsare vet om menyn är öppen eller stängd
-    if (navMenu.classList.contains("active")) {
-      hamburger.setAttribute("aria-expanded", "true");
-      hamburger.setAttribute("aria-label", "Stäng meny");
-    } else {
-      hamburger.setAttribute("aria-expanded", "false");
-      hamburger.setAttribute("aria-label", "Öppna meny");
-    }
   });
 }
 
 // --- 2. FILTRERA PRODUKTER PÅ PRODUKTSIDAN ---
-// Hämtar alla filterknappar och alla produktkort som har ett data-category-attribut
 const filterButtons = document.querySelectorAll(".filter-btn");
 const productCards = document.querySelectorAll(".card[data-category]");
 
-// Kör bara koden om man är på produktsidan där filterknapparna finns (antalet är större än 0)
 if (filterButtons.length > 0) {
-  // Loopar igenom alla 3 knapparna och ger varje knapp en klicklyssnare
   filterButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      // Steg 1: Nollställ alla knappar först (ta bort grön bakgrund och sätt aria-pressed till false)
+      // Nollställ alla filterknappar
       filterButtons.forEach(function (btn) {
         btn.classList.remove("active");
         btn.setAttribute("aria-pressed", "false");
       });
 
-      // Steg 2: Markera bara den knapp som användaren klickade på som aktiv
+      // Markera den klickade knappen som aktiv
       button.classList.add("active");
       button.setAttribute("aria-pressed", "true");
 
-      // Steg 3: Läs av knappens data-filter (t.ex. "alla", "balansredskap" eller "tillbehor")
-      const selectedFilter = button.getAttribute("data-filter");
+      const selectedFilter = button.dataset.filter;
 
-      // Steg 4: Gå igenom alla 5 produktkort och bestäm vilka som ska visas eller döljas
+      // Visa eller dölj produktkorten utifrån vald kategori
       productCards.forEach(function (card) {
-        // Läs av vilken kategori just detta produktkort har i HTML
-        const cardCategory = card.getAttribute("data-category");
-
-        // Visa kortet om "alla" är vald ELLER (||) om kortets kategori matchar den klickade knappen
-        if (selectedFilter === "alla" || cardCategory === selectedFilter) {
-          card.style.display = ""; // Tom sträng nollställer och låter CSS visa kortet normalt
+        if (
+          selectedFilter === "alla" ||
+          card.dataset.category === selectedFilter
+        ) {
+          card.style.display = "";
         } else {
-          card.style.display = "none"; // Döljer kort som inte hör till vald kategori
+          card.style.display = "none";
         }
       });
     });
+  });
+}
+
+// --- 3. BILDGALLERI PÅ PRODUKTSIDAN ---
+const mainProductImage = document.querySelector("#main-product-image");
+const thumbButtons = document.querySelectorAll(".thumb-btn");
+
+if (mainProductImage !== null && thumbButtons.length > 0) {
+  thumbButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      // Nollställ alla miniatyrknappar
+      thumbButtons.forEach(function (btn) {
+        btn.classList.remove("active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+
+      // Markera vald miniatyrknapp
+      button.classList.add("active");
+      button.setAttribute("aria-pressed", "true");
+
+      // Byt bild och alt-text på huvudbilden
+      mainProductImage.src = button.dataset.image;
+      mainProductImage.alt = button.dataset.alt;
+    });
+  });
+}
+
+// --- 4. ANTALVÄLJARE OCH KÖPKNAPP PÅ PRODUKTSIDAN ---
+const qtyDecreaseBtn = document.querySelector("#qty-decrease");
+const qtyIncreaseBtn = document.querySelector("#qty-increase");
+const qtyValueElement = document.querySelector("#qty-value");
+const addDetailBtn = document.querySelector(".add-detail-to-cart");
+
+if (
+  qtyDecreaseBtn !== null &&
+  qtyIncreaseBtn !== null &&
+  qtyValueElement !== null &&
+  addDetailBtn !== null
+) {
+  let currentQty = 1;
+
+  // Minska antal (minst 1)
+  qtyDecreaseBtn.addEventListener("click", function () {
+    if (currentQty > 1) {
+      currentQty = currentQty - 1;
+      qtyValueElement.textContent = currentQty;
+    }
+  });
+
+  // Öka antal
+  qtyIncreaseBtn.addEventListener("click", function () {
+    currentQty = currentQty + 1;
+    qtyValueElement.textContent = currentQty;
+  });
+
+  // Lägg till valt antal i varukorgen
+  addDetailBtn.addEventListener("click", function () {
+    const productId = addDetailBtn.dataset.id;
+    const productName = addDetailBtn.dataset.name;
+    const productPrice = Number(addDetailBtn.dataset.price);
+    const productImage = addDetailBtn.dataset.image;
+
+    for (let i = 0; i < currentQty; i++) {
+      let showNotify = false;
+      if (i === currentQty - 1) {
+        showNotify = true;
+      }
+
+      addToBasket(
+        addDetailBtn,
+        productId,
+        productName,
+        productPrice,
+        productImage,
+        showNotify,
+      );
+    }
+
+    // Återställ antalet till 1 efter köp
+    currentQty = 1;
+    qtyValueElement.textContent = currentQty;
   });
 }
