@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+    <!-- Sidtitel -->
+    <title>Balanspoddar – Tass i Balans</title>
+
+    <!-- Ladda typsnitten Cormorant Garamond (rubriker) och Plus Jakarta Sans (brödtext) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Hoppa till huvudinnehåll</a>
+
+    <header class="site-header">
+      <div class="header-inner">
+        <button
+          class="hamburger"
+          type="button"
+          aria-label="Öppna meny"
+          aria-expanded="false"
+          aria-controls="huvudmeny"
+        >
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+          <span class="bar" aria-hidden="true"></span>
+        </button>
+
+        <a
+          href="index.html"
+          class="brand-logo"
+          aria-label="Tass i Balans – startsida"
+        >
+          TASS I BALANS
+        </a>
+
+        <!-- Varukorg -->
+        <a href="varukorg.html" class="cart-link" aria-label="Varukorg">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-count items-in-basket" aria-hidden="true"></span>
+        </a>
+      </div>
+
+      <!-- På mobil visas menyn i skogsgrönt helskärmsläge när JS sätter .active; på desktop visas länkarna i rad -->
+      <nav class="nav-menu" id="huvudmeny" aria-label="Huvudmeny">
+        <ul>
+          <!-- Meny -->
+          <li><a href="index.html">Hem</a></li>
+          <li><a href="produkter.html">Produkter</a></li>
+          <li><a href="om-oss.html">Om oss</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+          <li class="nav-cart-item">
+            <a href="varukorg.html"
+              >Varukorg (<span class="items-in-basket">0</span>)</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <div class="section-inner product-page">
+        <!-- 1. Brödsmulor (Breadcrumb) -->
+        <nav class="breadcrumb" aria-label="Brödsmulor">
+          <ol>
+            <li><a href="index.html">Hem</a></li>
+            <li><a href="produkter.html">Produkter</a></li>
+            <li aria-current="page">Balanspoddar</li>
+          </ol>
+        </nav>
+        <!-- 2. Tvåkolumnslayout för produktbild och produktinfo -->
+        <div class="product-detail">
+          <!-- Vänster kolumn: Bildspel / galleri -->
+          <div class="product-gallery">
+            <div class="gallery-main">
+              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
+              <img
+                id="main-product-image"
+                src="images/balansdiskar-ovanifran.webp"
+                alt="4 mindre balansdiskar i olika färger med halkfri nopprig yta"
+                width="600"
+                height="600"
+              />
+            </div>
+            <!-- 3 klickbara miniatyrbilder -->
+            <div
+              class="gallery-thumbs"
+              role="group"
+              aria-label="Välj produktbild"
+            >
+              <button
+                type="button"
+                class="thumb-btn active"
+                aria-pressed="true"
+                data-image="images/balansdiskar-ovanifran.webp"
+                data-alt="4 mindre balandiskar i olika färger med halkfri nopprig yta"
+              >
+                <img
+                  src="images/balansdiskar-ovanifran.png"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+              </button>
+
+              <button
+                type="button"
+                class="thumb-btn"
+                aria-pressed="false"
+                data-image="images/balansdiskar-narbild.webp"
+                data-alt="Närbild på den halkfria noppriga ytan på balansdisken"
+              >
+                <img
+                  src="images/balansdiskar-narbild.png"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+              </button>
+
+              <button
+                type="button"
+                class="thumb-btn"
+                aria-pressed="false"
+                data-image="images/balansdiskar-helhet.webp"
+                data-alt="4 balansdiskar, blå, gul, röd, grön"
+              >
+                <img
+                  src="images/balansdiskar-helhet.png"
+                  alt=""
+                  width="120"
+                  height="120"
+                />
+              </button>
+            </div>
+          </div>
+          <!-- Höger kolumn: Produktinfo, köp & specifikationer -->
+          <div class="product-info">
+            <h1>4 mindre balanspoddar</h1>
+            <p class="product-price">249 kr</p>
+
+            <div class="product-description">
+              <p>
+                Fyra separata balanspoddar som tränar hundens kroppsmedvetenhet,
+                tasskontroll och stabilitet i ben och bål.
+              </p>
+              <p>
+                Genom att placera en podd under varje tass kan du bygga upp
+                övningar stegvis och anpassa avståndet efter hundens steglängd.
+              </p>
+            </div>
+
+            <!-- Lagerstatus och antalväljare -->
+            <div class="purchase-meta">
+              <p class="stock-status">
+                <span class="stock-dot" aria-hidden="true"></span> I lager
+              </p>
+
+              <div class="quantity-wrapper">
+                <span class="quantity-label" id="qty-label">Antal</span>
+                <div
+                  class="quantity-control"
+                  role="group"
+                  aria-labelledby="qty-label"
+                >
+                  <button
+                    type="button"
+                    class="qty-btn"
+                    id="qty-decrease"
+                    aria-label="Minska antal"
+                  >
+                    &minus;
+                  </button>
+                  <span id="qty-value" aria-live="polite">1</span>
+                  <button
+                    type="button"
+                    class="qty-btn"
+                    id="qty-increase"
+                    aria-label="Öka antal"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Köpknapp med produktdata som main.js läser av tillsammans med valt antal -->
+            <button
+              type="button"
+              class="btn btn-primary btn-full add-detail-to-cart"
+              data-id="TB-002"
+              data-name="4 mindre balanspoddar"
+              data-price="249"
+              data-image="images/balansdiskar-ovanifran.webp"
+            >
+              Lägg i varukorg
+            </button>
+
+            <!-- Specifikationer -->
+            <section class="product-specs" aria-labelledby="specs-heading">
+              <h2 id="specs-heading">Specifikationer</h2>
+              <ul>
+                <li><strong>Antal:</strong> 4-pack (röd, blå, gul och grön)</li>
+                <li><strong>Mått:</strong> ca 16 cm i diameter per podd</li>
+                <li><strong>Material:</strong> Slitstark, halkfri PVC</li>
+                <li><strong>Passar:</strong> Hundar i alla storlekar</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+        <!-- Slut på .product-detail -->
+      </div>
+      <!-- Slut på .section-inner.product-page -->
+
+      <!-- Bekräftelseruta vid köp (samma som på startsida och produktsida) -->
+      <div id="notify" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-block">
+          <p class="footer-logo">TASS I BALANS</p>
+          <p class="footer-copy">&copy; 2026 TASS I BALANS</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">UTFORSKA</h2>
+          <ul>
+            <li><a href="produkter.html">PRODUKTER</a></li>
+            <li><a href="om-oss.html">OM OSS</a></li>
+            <li><a href="kontakt.html">KUNDTJÄNST &amp; KONTAKT</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-heading">INFORMATION</h2>
+          <ul>
+            <li><a href="kopvillkor.html">KÖPVILLKOR &amp; ÅNGERRÄTT</a></li>
+            <li><a href="integritetspolicy.html">INTEGRITETSPOLICY</a></li>
+            <li>
+              <a href="tillganglighet.html">TILLGÄNGLIGHETSREDOGÖRELSE</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sociala Medier Länkar -->
+        <div class="footer-col footer-social">
+          <h2 class="footer-heading">FÖLJ OSS</h2>
+          <ul class="social-links">
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på Facebook"
+              >
+                Facebook
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på Instagram"
+              >
+                Instagram
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Tass i Balans på YouTube"
+              >
+                YouTube
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/webshop.js"></script>
+  </body>
+</html>
