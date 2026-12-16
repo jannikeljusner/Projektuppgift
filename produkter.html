@@ -73,7 +73,19 @@
           <p class="page-intro">
             Noggrant utvalda balansredskap för hållbar hundträning.
           </p>
-        </div>
+     <div class="filter-buttons" role="group" aria-label="Filtrera produkter">
+  <button type="button" class="filter-btn active" aria-pressed="true" data-filter="alla">
+    Alla
+
+  </button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="balansredskap">
+    Balansredskap
+
+  </button>
+  <button type="button" class="filter-btn" aria-pressed="false" data-filter="tillbehor">
+    Tillbehör
+  </button>
+</div>
       </section>
       <!-- Sektion 2: Alla produkter -->
       <section class="featured-section" aria-labelledby="all-products-heading">
@@ -82,7 +94,7 @@
 
           <div class="card-grid">
             <!-- Produkt 1 -->
-            <article class="card">
+            <article class="card" data-category="balansredskap">
               <a href="produkt-balansdisk.html" class="card-img-link">
                 <picture>
                   <source srcset="images/disk-frilagd.webp" type="image/webp" />
@@ -123,7 +135,7 @@
             </article>
 
             <!-- Produkt 2 -->
-            <article class="card">
+            <article class="card" data-category="balansredskap">
               <a href="produkt-balanspoddar.html" class="card-img-link">
                 <picture>
                   <source
@@ -165,7 +177,7 @@
             </article>
 
             <!-- Produkt 3 -->
-            <article class="card">
+            <article class="card" data-category="tillbehor">
               <a href="produkt-traningsmatta.html" class="card-img-link">
                 <picture>
                   <source
@@ -207,7 +219,7 @@
             </article>
 
             <!-- Produkt 4 -->
-            <article class="card">
+            <article class="card"  data-category="balansredskap">
               <a href="produkt-balansboll.html" class="card-img-link">
                 <picture>
                   <source srcset="images/boll-frilagd.webp" type="image/webp" />
@@ -246,7 +258,7 @@
             </article>
 
             <!-- Produkt 5 -->
-            <article class="card">
+         <article class="card" data-category="tillbehor">
               <a href="produkt-klicker.html" class="card-img-link">
                 <picture>
                   <source
