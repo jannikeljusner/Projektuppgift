@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <!-- Sidtitel -->
     <title>Produkter</title>
 
@@ -65,7 +66,230 @@
     </header>
 
     <main id="main-content">
-      <!-- ÄNDRA: Sidans unika sektioner placeras här, uppifrån och ner -->
+      <!-- Sektion 1: Sidintroduktion -->
+      <section class="page-header" aria-labelledby="products-heading">
+        <div class="section-inner">
+          <h1 id="products-heading">Redskap för balansträning</h1>
+          <p class="page-intro">
+            Noggrant utvalda balansredskap för hållbar hundträning.
+          </p>
+        </div>
+      </section>
+      <!-- Sektion 2: Alla produkter -->
+      <section class="featured-section" aria-labelledby="all-products-heading">
+        <div class="section-inner">
+          <h2 id="all-products-heading">Alla redskap</h2>
+
+          <div class="card-grid">
+            <!-- Produkt 1 -->
+            <article class="card">
+              <a href="produkt-balansdisk.html" class="card-img-link">
+                <picture>
+                  <source srcset="images/disk-frilagd.webp" type="image/webp" />
+                  <!-- PNG används som fallback i stället för JPG eftersom PNG stödjer genomskinlig bakgrund -->
+                  <img
+                    src="images/disk-frilagd.png"
+                    alt="Stor orange balansdisk med halkfri nopprig yta"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-balansdisk.html">Stor Balansdisk</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">549 kr</p>
+                  <!-- Anropar addToBasket() i webshop.js -->
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-001',
+                        'Stor Balansdisk',
+                        549,
+                        'images/disk-frilagd.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 2 -->
+            <article class="card">
+              <a href="produkt-balanspoddar.html" class="card-img-link">
+                <picture>
+                  <source
+                    srcset="images/balansdiskar-ovanifran.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="images/balansdiskar-ovanifran.png"
+                    alt="Fyra balanspoddar i rött, blått, gult och grönt"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-balanspoddar.html">Balanspoddar</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">249 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-002',
+                        'Balanspoddar',
+                        249,
+                        'images/balansdiskar-ovanifran.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 3 -->
+            <article class="card">
+              <a href="produkt-traningsmatta.html" class="card-img-link">
+                <picture>
+                  <source
+                    srcset="images/matta-upprullad.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="images/matta-upprullad.png"
+                    alt="Ihoprullad halkfri träningsmatta i dämpad rosa ton"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-traningsmatta.html">Träningsmatta</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">349 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-003',
+                        'Träningsmatta',
+                        349,
+                        'images/matta-upprullad.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 4 -->
+            <article class="card">
+              <a href="produkt-balansboll.html" class="card-img-link">
+                <picture>
+                  <source srcset="images/boll-frilagd.webp" type="image/webp" />
+                  <img
+                    src="images/boll-frilagd.png"
+                    alt="Stor röd balansboll"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-balansboll.html">Balansboll</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">449 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-004',
+                        'Balansboll',
+                        449,
+                        'images/boll-frilagd.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Produkt 5 -->
+            <article class="card">
+              <a href="produkt-klicker.html" class="card-img-link">
+                <picture>
+                  <source
+                    srcset="images/klicker-helhet.webp"
+                    type="image/webp"
+                  />
+                  <img
+                    src="images/klicker-helhet.png"
+                    alt="Röd boxklicker med orange armband"
+                    width="400"
+                    height="320"
+                  />
+                </picture>
+              </a>
+              <div class="card-content">
+                <h3>
+                  <a href="produkt-klicker.html">Klicker</a>
+                </h3>
+                <div class="card-footer">
+                  <p class="card-price">89 kr</p>
+                  <button
+                    type="button"
+                    class="btn btn-outline"
+                    onclick="
+                      addToBasket(
+                        this,
+                        'TB-005',
+                        'Klicker',
+                        89,
+                        'images/klicker-helhet.webp',
+                        true,
+                      )
+                    "
+                  >
+                    Lägg i varukorg
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <div id="notify" role="status" aria-live="polite"></div>
     </main>
 
     <footer class="site-footer">

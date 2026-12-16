@@ -501,6 +501,24 @@ main {
 }
 
 /* =========================================
+   PRODUKTSIDA: SIDINTRO & FILTER
+   ========================================= */
+.page-header {
+  text-align: center;
+  padding: 2.5rem 1.25rem 1.5rem;
+}
+
+.page-header h1 {
+  margin-bottom: 0.75rem;
+}
+
+.page-intro {
+  color: var(--text-muted);
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+/* =========================================
    7. DESKTOP MEDIA QUERY (Från 48rem = 768px)
    ========================================= */
 @media (min-width: 48rem) {
@@ -604,5 +622,9 @@ main {
 
   .social-links {
     justify-content: flex-start;
+  }
+
+  .page-header {
+    padding: 4rem 2rem 2rem;
   }
 }
