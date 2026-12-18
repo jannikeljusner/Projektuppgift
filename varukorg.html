@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- Sidtitel -->
-    <title>Varukorg</title>
+    <title>Varukorg - Tass i Balans</title>
 
     <!-- Ladda typsnitten Cormorant Garamond (rubriker) och Plus Jakarta Sans (brödtext) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -65,8 +65,87 @@
     </header>
 
     <main id="main-content">
-      <!-- ÄNDRA: Sidans unika sektioner placeras här, uppifrån och ner -->
-    </main>
+<div class="section-inner cart-page">    
+  <h1>Varukorg</h1>
+<div class="cart-table-wrap">
+  <table class="cart-table">
+    <thead>
+      <tr>
+        <th scope="col">Bild</th>
+    <th scope="col">Art.nr</th>
+    <th scope="col">Produkt</th>
+    <th scope="col">Antal</th>
+    <th scope="col">Pris</th>
+      </tr>
+    </thead>
+    <tbody id="checkout"></tbody>
+    </table>
+        </div>
+        <p class="cart-summary"
+        Totalt: <strong class="total-sum">0:-/</strong>
+      </p>
+
+      <form class="checkout-form" id="checkout-form">
+<h2>Leveransuppgifter</h2>
+
+<div class="form-field">
+  <label for="customer-name">Namn</label>
+  <input
+  type="text"
+  id="customer-name"
+  name="customer-name"
+  autocomplete="name"
+  required
+/>
+<div class="form-field">
+            <label for="customer-email">E-post</label>
+            <input
+              type="email"
+              id="customer-email"
+              name="customer-email"
+              autocomplete="email"
+              required
+            />
+            </div>
+            <div class="form-field">
+            <label for="customer-address">Adress</label>
+            <input
+              type="text"
+              id="customer-address"
+              name="customer-address"
+              autocomplete="street-address"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="customer-note">Meddelande (valfritt)</label>
+            <textarea
+              id="customer-note"
+              name="customer-note"
+              rows="3"
+            ></textarea>
+          </div>
+      </form>
+
+      <div class="cart-actions">
+        <button
+        type="submit"
+        form="checkout-form"
+        class="btn btn-primary"
+        >
+        Slutför beställning
+      </button>
+      <button
+        type="button"
+        class="btn btn-outline"
+        onclick="emptyBasket()"
+        >
+        Töm varukorg
+      </button>
+      </div>
+</div>
+  
+</main>
 
     <footer class="site-footer">
       <div class="footer-inner">
