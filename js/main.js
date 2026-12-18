@@ -159,13 +159,135 @@ if (
     qtyValueElement.textContent = currentQty;
   });
 }
-// --- 5. KASSAFORMULÄR PÅ VARUKORGSSIDAN ---
+// --- 5. KASSAFORMULÄR, TACK-VY & TÖM-MODAL PÅ VARUKORGSSIDAN ---
 const checkoutForm = document.querySelector("#checkout-form");
+const emptyCartBtn = document.querySelector("#empty-cart-btn");
+const confirmDialog = document.querySelector("#confirm-empty-dialog");
+const confirmYesBtn = document.querySelector("#confirm-empty-yes");
+const confirmNoBtn = document.querySelector("#confirm-empty-no");
+const orderSuccessSection = document.querySelector("#order-success");
+const orderSuccessText = document.querySelector("#order-success-text");
 
 if (checkoutForm !== null) {
+  const nameInput = document.querySelector("#customer-name");
+  const emailInput = document.querySelector("#customer-email");
+  const addressInput = document.querySelector("#customer-address");
+
+  const nameError = document.querySelector("#name-error");
+  const emailError = document.querySelector("#email-error");
+  const addressError = document.querySelector("#address-error");
+  const feedbackEl = document.querySelector("#order-feedback");
+
+  const nameRegex = /^[a-zA-ZåäöÅÄÖ\s\-]+$/;
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
   checkoutForm.addEventListener("submit", function (event) {
     event.preventDefault();
-    checkoutBasket();
-    checkoutForm.reset();
+    let isValid = true;
+
+    nameError.textContent = "";
+    emailError.textContent = "";
+    addressError.textContent = "";
+    if (feedbackEl) {
+      feedbackEl.textContent = "";
+    }
+
+    const nameVal = nameInput ? nameInput.value.trim() : "";
+    const emailVal = emailInput ? emailInput.value.trim() : "";
+    const addressVal = addressInput ? addressInput.value.trim() : "";
+
+    if (nameVal === "") {
+      nameError.textContent = "Ange ditt namn.";
+      isValid = false;
+    } else if (!nameRegex.test(nameVal)) {
+      nameError.textContent =
+        "Namnet får bara innehålla bokstäver, mellanslag och bindestreck.";
+      isValid = false;
+    }
+
+    if (emailVal === "") {
+      emailError.textContent = "Ange en e-postadress.";
+      isValid = false;
+    } else if (!emailRegex.test(emailVal)) {
+      emailError.textContent = "Ange en giltig e-postadress.";
+      isValid = false;
+    }
+
+    if (addressVal === "") {
+      addressError.textContent = "Ange en leveransadress.";
+      isValid = false;
+    }
+
+    if (isValid) {
+      const basketRaw = localStorage.getItem("basket");
+      const basketItems = basketRaw ? JSON.parse(basketRaw) : [];
+
+      if (basketItems.length === 0) {
+        if (feedbackEl) {
+          feedbackEl.textContent =
+            "Varukorgen är tom – lägg till en vara först.";
+        }
+        return;
+      }
+
+      // Räkna ut antal och totalsumma för tack-meddelandet
+      let itemCount = 0;
+      let totalSum = 0;
+      basketItems.forEach(function (item) {
+        const count = parseInt(item.nums, 10) || 1;
+        itemCount += count;
+        totalSum += (parseInt(item.artCost, 10) || 0) * count;
+      });
+
+      // Töm varukorgen utan confirm()-dialog
+      if (typeof emptyBasket === "function") {
+        emptyBasket(false);
+      }
+
+      checkoutForm.reset();
+
+      // Dölj formuläret och visa tack-vyn
+      checkoutForm.hidden = true;
+      const cartActions = document.querySelector(".cart-actions");
+      if (cartActions) {
+        cartActions.hidden = true;
+      }
+
+      if (orderSuccessSection && orderSuccessText) {
+        orderSuccessText.textContent =
+          "Vi har tagit emot din beställning (" +
+          itemCount +
+          " st, totalt " +
+          totalSum +
+          " kr). En bekräftelse har skickats till " +
+          emailVal +
+          ".";
+        orderSuccessSection.hidden = false;
+        orderSuccessSection.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+}
+
+// Öppna modal i stället för confirm() vid klick på "Töm varukorg"
+if (emptyCartBtn && confirmDialog && confirmYesBtn && confirmNoBtn) {
+  emptyCartBtn.addEventListener("click", function () {
+    const basketRaw = localStorage.getItem("basket");
+    const basketItems = basketRaw ? JSON.parse(basketRaw) : [];
+    if (basketItems.length === 0) {
+      return;
+    }
+    confirmDialog.showModal();
+  });
+
+  confirmYesBtn.addEventListener("click", function () {
+    if (typeof emptyBasket === "function") {
+      emptyBasket(false);
+    }
+    confirmDialog.close();
+  });
+
+  confirmNoBtn.addEventListener("click", function () {
+    confirmDialog.close();
   });
 }

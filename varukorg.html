@@ -86,7 +86,7 @@
           Totalt: <strong class="total-sum">0 kr</strong>
         </p>
 
-        <form class="checkout-form" id="checkout-form">
+        <form class="checkout-form" id="checkout-form" novalidate>
           <h2>Leveransuppgifter</h2>
 
           <div class="form-field">
@@ -98,7 +98,14 @@
               autocomplete="name"
               required
             />
+            <span
+              id="name-error"
+              class="error-text"
+              role="status"
+              aria-live="polite"
+            ></span>
           </div>
+
           <div class="form-field">
             <label for="customer-email">E-post</label>
             <input
@@ -108,7 +115,14 @@
               autocomplete="email"
               required
             />
+            <span
+              id="email-error"
+              class="error-text"
+              role="status"
+              aria-live="polite"
+            ></span>
           </div>
+
           <div class="form-field">
             <label for="customer-address">Adress</label>
             <input
@@ -118,26 +132,76 @@
               autocomplete="street-address"
               required
             />
+            <span
+              id="address-error"
+              class="error-text"
+              role="status"
+              aria-live="polite"
+            ></span>
           </div>
+
           <div class="form-field">
             <label for="customer-note">Meddelande (valfritt)</label>
             <textarea
               id="customer-note"
               name="customer-note"
               rows="3"
+              placeholder="Portkod, leveransönskemål eller liknande."
             ></textarea>
+            <span
+              id="note-error"
+              class="error-text"
+              role="status"
+              aria-live="polite"
+            ></span>
           </div>
+
+          <p
+            id="order-feedback"
+            class="order-feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
         </form>
 
         <div class="cart-actions">
-          <button type="submit" form="checkout-form" class="btn btn-primary">
-            Slutför beställning
-          </button>
-          <button type="button" class="btn btn-outline" onclick="emptyBasket()">
-            Töm varukorg
-          </button>
-        </div>
-      </div>
+  <button type="submit" form="checkout-form" class="btn btn-primary">
+    Slutför beställning
+  </button>
+  <button type="button" id="empty-cart-btn" class="btn btn-outline">
+    Töm varukorg
+  </button>
+</div>
+
+<!-- Tack-vy som visas när beställningen är skickad -->
+<section
+  id="order-success"
+  class="order-success"
+  aria-labelledby="order-success-heading"
+  hidden
+>
+  <h2 id="order-success-heading">Tack för din beställning!</h2>
+  <p id="order-success-text"></p>
+  <a href="produkter.html" class="btn btn-primary">Fortsätt handla</a>
+</section>
+
+<!-- Modal för bekräftelse vid tömning -->
+<dialog
+  id="confirm-empty-dialog"
+  class="confirm-dialog"
+  aria-labelledby="confirm-empty-title"
+>
+  <h2 id="confirm-empty-title">Töm varukorgen?</h2>
+  <p>Är du säker på att du vill ta bort alla varor från varukorgen?</p>
+  <div class="dialog-actions">
+    <button type="button" id="confirm-empty-yes" class="btn btn-primary">
+      Ja, töm korgen
+    </button>
+    <button type="button" id="confirm-empty-no" class="btn btn-outline">
+      Avbryt
+    </button>
+  </div>
+</dialog>
     </main>
 
     <footer class="site-footer">
