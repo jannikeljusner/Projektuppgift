@@ -80,16 +80,20 @@
           <!-- Vänster kolumn: Bildspel / galleri -->
           <div class="product-gallery">
             <div class="gallery-main">
-              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
-              <img
-                id="main-product-image"
-                src="images/balansdiskar-ovanifran.webp"
-                alt="4 mindre balansdiskar i olika färger med halkfri nopprig yta"
-                width="600"
-                height="600"
-              />
+              <picture>
+                <source
+                  srcset="images/balansdiskar-ovanifran.webp"
+                  type="image/webp"
+                />
+                <img
+                  id="main-product-image"
+                  src="images/balansdiskar-ovanifran.png"
+                  alt="4 mindre balansdiskar i olika färger med halkfri nopprig yta"
+                  width="600"
+                  height="600"
+                />
+              </picture>
             </div>
-            <!-- 3 klickbara miniatyrbilder -->
             <div
               class="gallery-thumbs"
               role="group"
@@ -99,8 +103,9 @@
                 type="button"
                 class="thumb-btn active"
                 aria-pressed="true"
+                aria-label="Visa bild 1: 4 mindre balansdiskar i olika färger ovanifrån"
                 data-image="images/balansdiskar-ovanifran.webp"
-                data-alt="4 mindre balandiskar i olika färger med halkfri nopprig yta"
+                data-alt="4 mindre balansdiskar i olika färger med halkfri nopprig yta"
               >
                 <img
                   src="images/balansdiskar-ovanifran.png"
@@ -114,6 +119,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 2: Närbild på den halkfria noppriga ytan på balansdisken"
                 data-image="images/balansdiskar-narbild.webp"
                 data-alt="Närbild på den halkfria noppriga ytan på balansdisken"
               >
@@ -129,6 +135,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 3: 4 balansdiskar i blått, gult, rött och grönt"
                 data-image="images/balansdiskar-helhet.webp"
                 data-alt="4 balansdiskar, blå, gul, röd, grön"
               >

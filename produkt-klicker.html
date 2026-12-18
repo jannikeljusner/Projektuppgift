@@ -80,16 +80,17 @@
           <!-- Vänster kolumn: Bildspel / galleri -->
           <div class="product-gallery">
             <div class="gallery-main">
-              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
-              <img
-                id="main-product-image"
-                src="images/klicker-helhet.webp"
-                alt="Röd fyrkantig klicker med metallbricka inuti, orange handledsband"
-                width="600"
-                height="600"
-              />
+              <picture>
+                <source srcset="images/klicker-helhet.webp" type="image/webp" />
+                <img
+                  id="main-product-image"
+                  src="images/klicker-helhet.png"
+                  alt="Röd fyrkantig klicker med metallbricka inuti och orange handledsband"
+                  width="600"
+                  height="600"
+                />
+              </picture>
             </div>
-            <!-- 3 klickbara miniatyrbilder -->
             <div
               class="gallery-thumbs"
               role="group"
@@ -99,6 +100,7 @@
                 type="button"
                 class="thumb-btn active"
                 aria-pressed="true"
+                aria-label="Visa bild 1: Röd fyrkantig klicker med orange handledsband"
                 data-image="images/klicker-helhet.webp"
                 data-alt="Röd fyrkantig klicker med metallbricka inuti, orange handledsband"
               >
@@ -114,6 +116,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 2: Närbild på metalldelen av klickern"
                 data-image="images/klicker-narbild.webp"
                 data-alt="Närbild på metalldelen av klickern"
               >
@@ -129,6 +132,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 3: Hand som håller klickern"
                 data-image="images/klicker-hand.webp"
                 data-alt="En hand håller klickern"
               >

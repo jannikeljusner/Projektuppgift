@@ -78,68 +78,52 @@
         <!-- 2. Tvåkolumnslayout för produktbild och produktinfo -->
         <div class="product-detail">
           <!-- Vänster kolumn: Bildspel / galleri -->
-          <div class="product-gallery">
-            <div class="gallery-main">
-              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
-              <img
-                id="main-product-image"
-                src="images/boll-frilagd.webp"
-                alt="Röd stor balansboll"
-                width="600"
-                height="600"
-              />
-            </div>
-            <!-- 3 klickbara miniatyrbilder -->
-            <div
-              class="gallery-thumbs"
-              role="group"
-              aria-label="Välj produktbild"
-            >
-              <button
-                type="button"
-                class="thumb-btn active"
-                aria-pressed="true"
-                data-image="images/boll-frilagd.webp"
-                data-alt="Röd stor balansboll"
-              >
-                <img
-                  src="images/boll-frilagd.png"
-                  alt=""
-                  width="120"
-                  height="120"
-                />
-              </button>
+          <div class="gallery-main">
+  <picture>
+    <source srcset="images/boll-frilagd.webp" type="image/webp" />
+    <img
+      id="main-product-image"
+      src="images/boll-frilagd.png"
+      alt="Röd stor balansboll"
+      width="600"
+      height="600"
+    />
+  </picture>
+</div>
+<div class="gallery-thumbs" role="group" aria-label="Välj produktbild">
+  <button
+    type="button"
+    class="thumb-btn active"
+    aria-pressed="true"
+    aria-label="Visa bild 1: Röd stor balansboll"
+    data-image="images/boll-frilagd.webp"
+    data-alt="Röd stor balansboll"
+  >
+    <img src="images/boll-frilagd.png" alt="" width="120" height="120" />
+  </button>
 
-              <button
-                type="button"
-                class="thumb-btn"
-                aria-pressed="false"
-                data-image="images/boll-narbild.webp"
-                data-alt="Närbild på den halkfria ytan på balansbollen"
-              >
-                <img
-                  src="images/boll-narbild.jpg"
-                  alt=""
-                  width="120"
-                  height="120"
-                />
-              </button>
+  <button
+    type="button"
+    class="thumb-btn"
+    aria-pressed="false"
+    aria-label="Visa bild 2: Närbild på den halkfria ytan på balansbollen"
+    data-image="images/boll-narbild.webp"
+    data-alt="Närbild på den halkfria ytan på balansbollen"
+  >
+    <img src="images/boll-narbild.jpg" alt="" width="120" height="120" />
+  </button>
 
-              <button
-                type="button"
-                class="thumb-btn"
-                aria-pressed="false"
-                data-image="images/boll-vinkel.webp"
-                data-alt="Stor röd boll annan vinkel"
-              >
-                <img
-                  src="images/boll-vinkel.png"
-                  alt=""
-                  width="120"
-                  height="120"
-                />
-              </button>
-            </div>
+  <button
+    type="button"
+    class="thumb-btn"
+    aria-pressed="false"
+    aria-label="Visa bild 3: Stor röd balansboll från en annan vinkel"
+    data-image="images/boll-vinkel.webp"
+    data-alt="Stor röd boll annan vinkel"
+  >
+    <img src="images/boll-vinkel.png" alt="" width="120" height="120" />
+  </button>
+</div>
           </div>
           <!-- Höger kolumn: Produktinfo, köp & specifikationer -->
           <div class="product-info">

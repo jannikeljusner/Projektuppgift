@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
     <!-- Sidtitel -->
     <title>Varukorg - Tass i Balans</title>
 
@@ -65,39 +66,40 @@
     </header>
 
     <main id="main-content">
-<div class="section-inner cart-page">    
-  <h1>Varukorg</h1>
-<div class="cart-table-wrap">
-  <table class="cart-table">
-    <thead>
-      <tr>
-        <th scope="col">Bild</th>
-    <th scope="col">Art.nr</th>
-    <th scope="col">Produkt</th>
-    <th scope="col">Antal</th>
-    <th scope="col">Pris</th>
-      </tr>
-    </thead>
-    <tbody id="checkout"></tbody>
-    </table>
+      <div class="section-inner cart-page">
+        <h1>Varukorg</h1>
+        <div class="cart-table-wrap">
+          <table class="cart-table">
+            <thead>
+              <tr>
+                <th scope="col">Bild</th>
+                <th scope="col">Art.nr</th>
+                <th scope="col">Produkt</th>
+                <th scope="col">Antal</th>
+                <th scope="col">Pris</th>
+              </tr>
+            </thead>
+            <tbody id="checkout"></tbody>
+          </table>
         </div>
-        <p class="cart-summary"
-        Totalt: <strong class="total-sum">0:-/</strong>
-      </p>
+        <p class="cart-summary">
+          Totalt: <strong class="total-sum">0 kr</strong>
+        </p>
 
-      <form class="checkout-form" id="checkout-form">
-<h2>Leveransuppgifter</h2>
+        <form class="checkout-form" id="checkout-form">
+          <h2>Leveransuppgifter</h2>
 
-<div class="form-field">
-  <label for="customer-name">Namn</label>
-  <input
-  type="text"
-  id="customer-name"
-  name="customer-name"
-  autocomplete="name"
-  required
-/>
-<div class="form-field">
+          <div class="form-field">
+            <label for="customer-name">Namn</label>
+            <input
+              type="text"
+              id="customer-name"
+              name="customer-name"
+              autocomplete="name"
+              required
+            />
+          </div>
+          <div class="form-field">
             <label for="customer-email">E-post</label>
             <input
               type="email"
@@ -106,8 +108,8 @@
               autocomplete="email"
               required
             />
-            </div>
-            <div class="form-field">
+          </div>
+          <div class="form-field">
             <label for="customer-address">Adress</label>
             <input
               type="text"
@@ -125,27 +127,18 @@
               rows="3"
             ></textarea>
           </div>
-      </form>
+        </form>
 
-      <div class="cart-actions">
-        <button
-        type="submit"
-        form="checkout-form"
-        class="btn btn-primary"
-        >
-        Slutför beställning
-      </button>
-      <button
-        type="button"
-        class="btn btn-outline"
-        onclick="emptyBasket()"
-        >
-        Töm varukorg
-      </button>
+        <div class="cart-actions">
+          <button type="submit" form="checkout-form" class="btn btn-primary">
+            Slutför beställning
+          </button>
+          <button type="button" class="btn btn-outline" onclick="emptyBasket()">
+            Töm varukorg
+          </button>
+        </div>
       </div>
-</div>
-  
-</main>
+    </main>
 
     <footer class="site-footer">
       <div class="footer-inner">

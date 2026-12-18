@@ -80,16 +80,20 @@
           <!-- Vänster kolumn: Bildspel / galleri -->
           <div class="product-gallery">
             <div class="gallery-main">
-              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
-              <img
-                id="main-product-image"
-                src="images/matta-upprullad.webp"
-                alt="Rosa träningsmatta"
-                width="600"
-                height="600"
-              />
+              <picture>
+                <source
+                  srcset="images/matta-upprullad.webp"
+                  type="image/webp"
+                />
+                <img
+                  id="main-product-image"
+                  src="images/matta-upprullad.png"
+                  alt="Rosa träningsmatta"
+                  width="600"
+                  height="600"
+                />
+              </picture>
             </div>
-            <!-- 3 klickbara miniatyrbilder -->
             <div
               class="gallery-thumbs"
               role="group"
@@ -99,6 +103,7 @@
                 type="button"
                 class="thumb-btn active"
                 aria-pressed="true"
+                aria-label="Visa bild 1: Rosa träningsmatta något utrullad"
                 data-image="images/matta-upprullad.webp"
                 data-alt="Rosa träningsmatta något utrullad"
               >
@@ -114,6 +119,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 2: Träningsmattan snett ovanifrån"
                 data-image="images/matta-helhet.webp"
                 data-alt="Bild på mattan snett ovanifrån"
               >
@@ -129,6 +135,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 3: Närbild på träningsmattans tjocklek"
                 data-image="images/matta-narbild.webp"
                 data-alt="Bild på mattans tjocklek"
               >

@@ -4,14 +4,28 @@
 const hamburger = document.querySelector(".hamburger");
 const navMenu = document.querySelector(".nav-menu");
 
-// Fäll ut eller dölj menyn vid klick
-if (hamburger) {
+if (hamburger && navMenu) {
+  function closeMenu() {
+    hamburger.classList.remove("active");
+    navMenu.classList.remove("active");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+
+  // Fäll ut eller dölj menyn vid klick
   hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("active");
-    navMenu.classList.toggle("active");
+    const isOpen = navMenu.classList.toggle("active");
+    hamburger.classList.toggle("active", isOpen);
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  // Stäng menyn med Escape på tangentbordet
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navMenu.classList.contains("active")) {
+      closeMenu();
+      hamburger.focus();
+    }
   });
 }
-
 // --- 2. FILTRERA PRODUKTER PÅ PRODUKTSIDAN ---
 const filterButtons = document.querySelectorAll(".filter-btn");
 const productCards = document.querySelectorAll(".card[data-category]");
@@ -51,6 +65,11 @@ const mainProductImage = document.querySelector("#main-product-image");
 const thumbButtons = document.querySelectorAll(".thumb-btn");
 
 if (mainProductImage !== null && thumbButtons.length > 0) {
+  const pictureEl = mainProductImage.closest("picture");
+  const webpSource = pictureEl
+    ? pictureEl.querySelector('source[type="image/webp"]')
+    : null;
+
   thumbButtons.forEach(function (button) {
     button.addEventListener("click", function () {
       // Nollställ alla miniatyrknappar
@@ -63,9 +82,23 @@ if (mainProductImage !== null && thumbButtons.length > 0) {
       button.classList.add("active");
       button.setAttribute("aria-pressed", "true");
 
-      // Byt bild och alt-text på huvudbilden
-      mainProductImage.src = button.dataset.image;
-      mainProductImage.alt = button.dataset.alt;
+      const nextImage = button.dataset.image;
+      const thumbImg = button.querySelector("img");
+      const fallbackSrc = thumbImg ? thumbImg.getAttribute("src") : nextImage;
+
+      // Uppdatera både <source> (om <picture> används) och fallback-<img>
+      if (webpSource && nextImage.endsWith(".webp")) {
+        webpSource.srcset = nextImage;
+      } else if (webpSource) {
+        webpSource.removeAttribute("srcset");
+      }
+
+      if (fallbackSrc) {
+        mainProductImage.src = fallbackSrc;
+      }
+      if (button.dataset.alt) {
+        mainProductImage.alt = button.dataset.alt;
+      }
     });
   });
 }

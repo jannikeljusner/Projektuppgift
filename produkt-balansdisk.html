@@ -80,16 +80,17 @@
           <!-- Vänster kolumn: Bildspel / galleri -->
           <div class="product-gallery">
             <div class="gallery-main">
-              <!-- Huvudbilden som byts ut via JavaScript när man klickar på en miniatyr -->
-              <img
-                id="main-product-image"
-                src="images/disk-frilagd.webp"
-                alt="Stor orange balansdisk med halkfri nopprig yta"
-                width="600"
-                height="600"
-              />
+              <picture>
+                <source srcset="images/disk-frilagd.webp" type="image/webp" />
+                <img
+                  id="main-product-image"
+                  src="images/disk-frilagd.png"
+                  alt="Stor orange balansdisk med halkfri nopprig yta"
+                  width="600"
+                  height="600"
+                />
+              </picture>
             </div>
-            <!-- 3 klickbara miniatyrbilder -->
             <div
               class="gallery-thumbs"
               role="group"
@@ -99,6 +100,7 @@
                 type="button"
                 class="thumb-btn active"
                 aria-pressed="true"
+                aria-label="Visa bild 1: Stor orange balansdisk med halkfri nopprig yta"
                 data-image="images/disk-frilagd.webp"
                 data-alt="Stor orange balansdisk med halkfri nopprig yta"
               >
@@ -114,6 +116,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 2: Närbild på den halkfria noppriga ytan på balansdisken"
                 data-image="images/stor-balansdisk-narbild.webp"
                 data-alt="Närbild på den halkfria noppriga ytan på balansdisken"
               >
@@ -129,6 +132,7 @@
                 type="button"
                 class="thumb-btn"
                 aria-pressed="false"
+                aria-label="Visa bild 3: Hundtass som tränar balans på den orange balansdisken"
                 data-image="images/varfor-balanstraning.webp"
                 data-alt="Hundtass som tränar balans på den orange balansdisken"
               >
