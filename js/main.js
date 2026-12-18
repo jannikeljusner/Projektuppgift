@@ -125,14 +125,14 @@ if (
     currentQty = 1;
     qtyValueElement.textContent = currentQty;
   });
-
-  // --- 5. KASSAFORMULÄR PÅ VARUKORGSSIDAN ---
+}
+// --- 5. KASSAFORMULÄR PÅ VARUKORGSSIDAN ---
 const checkoutForm = document.querySelector("#checkout-form");
 
 if (checkoutForm !== null) {
   checkoutForm.addEventListener("submit", function (event) {
-event.preventDefault();
-checkoutBasket();
-checkoutForm.reset();
-});
+    event.preventDefault();
+    checkoutBasket();
+    checkoutForm.reset();
+  });
 }
