@@ -1034,6 +1034,78 @@ main {
   margin: 0;
 }
 
+/* Luft och tydligare sektioner på de små informationssidorna */
+.info-page .page-header {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.info-card {
+  background-color: var(--bg-surface);
+  padding: 1.75rem;
+  border-radius: 0.375rem;
+}
+
+.info-card h2 {
+  margin-bottom: 0.85rem;
+}
+
+.info-card p + p {
+  margin-top: 0.75rem;
+}
+
+.info-card a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.info-card a:hover {
+  color: var(--accent-forest);
+}
+
+.legal-page {
+  max-width: 62ch;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.legal-page h1 {
+  margin-bottom: 0.75rem;
+}
+
+.legal-meta {
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.legal-page section {
+  background-color: var(--bg-surface);
+  padding: 1.5rem 1.75rem;
+  border-radius: 0.375rem;
+  margin-bottom: 1.25rem;
+}
+
+.legal-page section h2 {
+  margin-bottom: 0.65rem;
+}
+
+/* Extra luft mellan brödtext och faktaruta på Om oss */
+.about-copy > p {
+  margin-bottom: 1.5rem;
+}
+
+.about-copy .about-note {
+  padding: 1.35rem 1.5rem;
+}
+
 /* =========================================
    10. OM OSS-SIDAN
    ========================================= */
@@ -1082,6 +1154,16 @@ main {
 .about-note h2 {
   font-size: 1.5rem;
   margin-bottom: 0.75rem;
+}
+
+.info-card a {
+  color: var(--text-main);
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.info-card a:hover {
+  color: var(--accent-forest);
 }
 
 /* =========================================
