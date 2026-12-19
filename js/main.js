@@ -290,4 +290,110 @@ if (emptyCartBtn && confirmDialog && confirmYesBtn && confirmNoBtn) {
   confirmNoBtn.addEventListener("click", function () {
     confirmDialog.close();
   });
+} // <-- Här stänger jag modal-blocket!
+
+// --- 6. EGEN VARUKORGSUTSKRIFT MED SOPKORG & ANTAL (MATCHAR FIGMA) ---
+const checkoutBody = document.querySelector("#checkout");
+
+function renderCustomCheckout() {
+  if (!checkoutBody) {
+    return;
+  }
+
+  const basketRaw = localStorage.getItem("basket");
+  const basketItems = basketRaw ? JSON.parse(basketRaw) : [];
+
+  checkoutBody.innerHTML = "";
+
+  if (basketItems.length === 0) {
+    checkoutBody.innerHTML = '<tr><td colspan="6">Varukorgen är tom</td></tr>';
+    return;
+  }
+
+  let totalSum = 0;
+
+  basketItems.forEach(function (item) {
+    const qty = parseInt(item.nums, 10) || 1;
+    const price = parseInt(item.artCost, 10) || 0;
+    const rowSum = qty * price;
+    totalSum += rowSum;
+
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><img src="${item.artImage}" alt="Produktbild för ${item.artName}" /></td>
+      <td>${item.artId}</td>
+      <td>${item.artName}</td>
+      <td>
+        <div class="cart-qty-control">
+          <button type="button" class="cart-qty-btn" data-action="decrease" data-id="${item.artId}" aria-label="Minska antal för ${item.artName}">&minus;</button>
+          <span>${qty}</span>
+          <button type="button" class="cart-qty-btn" data-action="increase" data-id="${item.artId}" aria-label="Öka antal för ${item.artName}">+</button>
+        </div>
+      </td>
+      <td>${rowSum} kr</td>
+      <td class="cart-remove-cell">
+        <button type="button" class="cart-remove-btn" data-action="remove" data-id="${item.artId}" aria-label="Ta bort ${item.artName} ur varukorgen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="3 6 5 6 21 6" />
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6" />
+            <path d="M10 11v6" />
+            <path d="M14 11v6" />
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+          </svg>
+        </button>
+      </td>
+    `;
+    checkoutBody.appendChild(tr);
+  });
+
+  // Uppdatera total-summan och räknarna via lärarens funktioner
+  if (typeof showBasket === "function") {
+    showBasket();
+  }
+}
+
+if (checkoutBody) {
+  // Kör en tiondels sekund efter load så vår tabell garanterat ersätter webshop.js:s standardtabell
+  window.addEventListener("load", function () {
+    setTimeout(renderCustomCheckout, 100);
+  });
+
+  checkoutBody.addEventListener("click", function (event) {
+    const btn = event.target.closest("button[data-action]");
+    if (!btn) {
+      return;
+    }
+
+    const action = btn.dataset.action;
+    const id = btn.dataset.id;
+    const basketRaw = localStorage.getItem("basket");
+    let basketItems = basketRaw ? JSON.parse(basketRaw) : [];
+
+    if (action === "remove") {
+      basketItems = basketItems.filter(function (item) {
+        return item.artId !== id;
+      });
+    } else if (action === "increase") {
+      basketItems = basketItems.map(function (item) {
+        if (item.artId === id) {
+          item.nums = (parseInt(item.nums, 10) || 1) + 1;
+        }
+        return item;
+      });
+    } else if (action === "decrease") {
+      basketItems = basketItems
+        .map(function (item) {
+          if (item.artId === id) {
+            item.nums = (parseInt(item.nums, 10) || 1) - 1;
+          }
+          return item;
+        })
+        .filter(function (item) {
+          return item.nums > 0;
+        });
+    }
+
+    localStorage.setItem("basket", JSON.stringify(basketItems));
+    renderCustomCheckout();
+  });
 }

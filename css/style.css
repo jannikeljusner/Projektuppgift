@@ -2,12 +2,12 @@
    1. VARIABLER FRÅN GRAFISK PROFIL
    ========================================= */
 :root {
-  --bg-page: #f7f5f2; /* Ljus linne – Bakgrund */
-  --bg-surface: #ece8e1; /* Varm sand – Kort & ytor */
-  --accent-forest: #2c3a35; /* Skogsgrön – Primära knappar & öppen mobilmeny */
-  --text-main: #1e1d1b; /* Mörk kol – Text & rubriker */
-  --text-muted: #6e6a65; /* Varm grå – Sekundär text & ramar */
-  --accent-gold: #c49a6c; /* Mjuk guld – Subtil accent */
+  --bg-page: #f7f5f2; /* Ljus linne – bakgrund */
+  --bg-surface: #ece8e1; /* Varm sand – kort & ytor */
+  --accent-forest: #2c3a35; /* Skogsgrön – primära knappar & öppen mobilmeny */
+  --text-main: #1e1d1b; /* Mörk kol – text & rubriker */
+  --text-muted: #6e6a65; /* Varm grå – sekundär text & ramar */
+  --accent-gold: #c49a6c; /* Mjuk guld – subtil accent */
 
   --font-display: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -16,6 +16,7 @@
 /* =========================================
    2. GRUNDREGLER (MOBILE FIRST)
    ========================================= */
+/* Jag nollställer marginaler och padding så layouten blir förutsägbar i alla webbläsare */
 * {
   margin: 0;
   padding: 0;
@@ -67,21 +68,24 @@ img {
   display: block;
 }
 
-/* Optimal radlängd (max 60 tecken) för all löpande brödtext på hela webbplatsen */
+/* Jag begränsar radlängden till max 60 tecken på löptext för bättre läsbarhet */
 .hero-content p,
 .page-intro,
 .about-text,
+.about-copy,
 .product-description p,
 .product-specs ul,
 .video-intro {
   max-width: 60ch;
 }
 
+/* Tydlig fokusram för tangentbordsnavigering */
 :focus-visible {
   outline: 0.1875rem solid var(--accent-forest);
   outline-offset: 0.1875rem;
 }
 
+/* Skip-link så tangentbordsanvändare kan hoppa förbi menyn */
 .skip-link {
   position: absolute;
   left: -624.9375rem;
@@ -98,162 +102,17 @@ img {
   left: 0.75rem;
 }
 
-/* =========================================
-   VARUKORG & KASSAFORMULÄR
-   ========================================= */
-.cart-page {
-  padding-top: 2.5rem;
-  padding-bottom: 4rem;
-}
-
-.cart-page h1 {
-  margin-bottom: 1.5rem;
-}
-
-.cart-table-wrap {
-  overflow-x: auto;
-  margin-bottom: 1.5rem;
-}
-
-.cart-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: var(--bg-surface);
-}
-
-.cart-table th,
-.cart-table td {
-  padding: 0.75rem;
-  border-bottom: 0.0625rem solid var(--text-muted);
-  text-align: left;
-  vertical-align: middle;
-}
-
-.cart-table img {
-  width: 4rem;
-  height: 4rem;
-  object-fit: contain;
-  background-color: var(--bg-page);
-  padding: 0.25rem;
-}
-
-.cart-summary {
-  font-size: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.checkout-form {
-  max-width: 34rem;
-  margin-bottom: 1.5rem;
-  padding: 1.5rem;
-  background-color: var(--bg-surface);
-  border: 0.0625rem solid var(--text-muted);
-  border-radius: 0.375rem;
-}
-
-.checkout-form h2 {
-  margin-bottom: 1.25rem;
-}
-
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  margin-bottom: 1rem;
-}
-
-.form-field label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-main);
-}
-
-.form-field input,
-.form-field textarea {
-  width: 100%;
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  padding: 0.625rem 0.75rem;
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  border: 0.0625rem solid var(--text-muted);
-  border-radius: 0.375rem;
-}
-
-.form-field textarea {
-  resize: vertical;
-  min-height: 6rem;
-}
-
-.error-text {
-  min-height: 1.125rem;
-  font-size: 0.8125rem;
-  color: #8b2e2e;
-}
-
-.order-feedback {
-  margin-top: 0.5rem;
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--accent-forest);
-}
-
-.cart-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-/* Tack-vy efter beställning */
-.order-success {
-  max-width: 34rem;
-  margin: 2rem 0;
-  padding: 2rem 1.5rem;
-  background-color: var(--bg-surface);
-  border-left: 0.1875rem solid var(--accent-forest);
-  border-radius: 0 0.375rem 0.375rem 0;
-}
-
-.order-success h2 {
-  margin-bottom: 0.75rem;
-}
-
-.order-success p {
-  margin-bottom: 1.5rem;
-  max-width: 60ch;
-}
-
-/* Modal för bekräftelse vid tömning */
-.confirm-dialog {
-  max-width: 26rem;
-  width: calc(100% - 2rem);
-  padding: 1.75rem 1.5rem;
-  margin: auto;
-  background-color: var(--bg-page);
-  color: var(--text-main);
-  border: 0.0625rem solid var(--text-muted);
-  border-radius: 0.375rem;
-}
-
-.confirm-dialog::backdrop {
-  background-color: rgba(30, 29, 27, 0.55);
-}
-
-.confirm-dialog h2 {
-  margin-bottom: 0.5rem;
-}
-
-.confirm-dialog p {
-  margin-bottom: 1.5rem;
-  color: var(--text-muted);
-}
-
-.dialog-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+/* Dold hjälptext som bara skärmläsare läser upp */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* =========================================
@@ -314,12 +173,11 @@ img {
   font-size: 1.125rem;
 }
 
-.cart-icon {
-  display: inline-block;
-  transform: scaleX(-1);
+.cart-icon-svg {
+  display: block;
 }
 
-/* Mobilmeny: dold som standard, skogsgrön helskärmslista när .active är aktiv */
+/* Mobilmenyn är dold som standard och täcker skärmen i skogsgrönt när JS lägger på .active */
 .nav-menu {
   display: none;
 }
@@ -361,6 +219,11 @@ img {
 main {
   flex: 1;
   width: 100%;
+}
+
+.section-inner {
+  max-width: 75rem;
+  margin: 0 auto;
 }
 
 .site-footer {
@@ -423,7 +286,6 @@ main {
   text-underline-offset: 0.25rem;
 }
 
-/* Mobile first: centrerat i kolumnen */
 .social-links {
   display: flex;
   flex-direction: row;
@@ -434,7 +296,7 @@ main {
 }
 
 /* =========================================
-   5. KNAPPAR & VARUKORGSNOTIS (MOBILE FIRST)
+   5. KNAPPAR & VARUKORGSNOTIS
    ========================================= */
 .btn {
   display: inline-flex;
@@ -477,7 +339,22 @@ main {
   border-color: var(--accent-forest);
   color: var(--bg-page);
 }
-/* Varukorgsnotis: dold som standard och fäst (position: fixed) nere i högra hörnet vid skroll */
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  text-decoration: underline;
+  cursor: pointer;
+  margin: 0.25rem auto 0;
+}
+
+/* Bekräftelseruta som webshop.js visar i 3 sek när en vara läggs i korgen */
 #notify {
   display: none;
   position: fixed;
@@ -490,7 +367,7 @@ main {
   box-shadow: 0 0.5rem 1.5rem rgba(30, 29, 27, 0.2);
   z-index: 150;
 }
-/* Klassen .visible läggs till automatiskt av webshop.js i 3 sekunder när en vara läggs i korgen */
+
 #notify.visible {
   display: block;
 }
@@ -498,7 +375,6 @@ main {
 /* =========================================
    6. STARTSIDA: HERO, KORT & INFO-SEKTION
    ========================================= */
-/* position: relative gör att .hero-bg och ::after kan positioneras relativt denna sektion */
 .hero {
   position: relative;
   min-height: 24rem;
@@ -508,7 +384,7 @@ main {
   color: var(--bg-page);
 }
 
-/* Mörk toning (overlay) mellan bilden (z-index: 0) och texten (z-index: 2) för hög läsbarhet */
+/* Jag lägger en mörk toning mellan hero-bilden och texten för att kontrasten ska bli tydlig */
 .hero::after {
   content: "";
   position: absolute;
@@ -521,7 +397,7 @@ main {
   );
   z-index: 1;
 }
-/* Lägger <picture>-bilden bakom textinnehållet och sträcker ut den över hela ytan */
+
 .hero-bg {
   position: absolute;
   inset: 0;
@@ -555,14 +431,8 @@ main {
   margin-bottom: 1.5rem;
 }
 
-/* Utvalda redskap */
 .featured-section {
   padding: 3rem 1.25rem;
-}
-
-.section-inner {
-  max-width: 75rem;
-  margin: 0 auto;
 }
 
 .featured-section h2 {
@@ -633,7 +503,6 @@ main {
   color: var(--text-main);
 }
 
-/* Varför balansträning? */
 .info-section {
   background-color: var(--bg-surface);
   padding: 3rem 1.25rem;
@@ -656,7 +525,6 @@ main {
 
 .about-text {
   text-align: center;
-  max-width: 60ch;
   margin: 0 auto;
 }
 
@@ -669,7 +537,7 @@ main {
 }
 
 /* =========================================
-   PRODUKTSIDA: SIDINTRO & FILTER
+   7. PRODUKTKATALOG: INTRO & FILTER
    ========================================= */
 .page-header {
   text-align: center;
@@ -678,6 +546,11 @@ main {
 
 .page-header h1 {
   margin-bottom: 0.75rem;
+}
+
+/* Jag minskar övre paddingen på produktsektionen när den kommer direkt efter sidhuvudet */
+.page-header + .featured-section {
+  padding-top: 1.5rem;
 }
 
 .page-intro {
@@ -718,14 +591,12 @@ main {
 }
 
 /* =========================================
-   PRODUKTDETALJSIDA: BRÖDSMULOR & GALLERI
+   8. PRODUKTDETALJSIDA: GALLERI, INFO & VIDEO
    ========================================= */
 .product-page {
-  padding-top: 1.5rem;
-  padding-bottom: 3rem;
+  padding: 1.5rem 1.25rem 3rem;
 }
 
-/* Brödsmulor (Hem / Produkter / Stor Balansdisk) */
 .breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
@@ -736,7 +607,6 @@ main {
   color: var(--text-muted);
 }
 
-/* Lägger till ett snedstreck (/) efter varje länk utom den sista */
 .breadcrumb li:not(:last-child)::after {
   content: "/";
   margin: 0 0.5rem;
@@ -752,14 +622,12 @@ main {
   text-decoration: underline;
 }
 
-/* Tvåkolumnsbehållare (1 kolumn på mobil, ändras till 2 kolumner på desktop) */
 .product-detail {
   display: grid;
   grid-template-columns: 1fr;
   gap: 2rem;
 }
 
-/* Stora huvudbilden i galleriet */
 .gallery-main {
   background-color: var(--bg-surface);
   border: 0.0625rem solid var(--text-muted);
@@ -774,7 +642,6 @@ main {
   padding: 1rem;
 }
 
-/* De 3 klickbara miniatyrbilderna under huvudbilden */
 .gallery-thumbs {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -804,9 +671,6 @@ main {
   border-radius: 0.25rem;
 }
 
-/* =========================================
-   PRODUKTDETALJSIDA: INFO, KÖP & VIDEO
-   ========================================= */
 .product-info h1 {
   margin-bottom: 0.5rem;
 }
@@ -823,7 +687,6 @@ main {
   line-height: 1.6;
 }
 
-/* Rad med lagerstatus till vänster och antalväljare till höger */
 .purchase-meta {
   display: flex;
   flex-wrap: wrap;
@@ -845,7 +708,6 @@ main {
   margin: 0;
 }
 
-/* Den lilla gröna pricken bredvid "I lager" */
 .stock-dot {
   width: 0.625rem;
   height: 0.625rem;
@@ -853,7 +715,6 @@ main {
   background-color: var(--accent-forest);
 }
 
-/* Etikett + antalväljare (- 1 +) */
 .quantity-wrapper {
   display: flex;
   align-items: center;
@@ -893,12 +754,6 @@ main {
   font-weight: 600;
 }
 
-/* Gör köpknappen 100 % bred på produktsidan */
-.btn-full {
-  width: 100%;
-}
-
-/* Specifikationer */
 .product-specs {
   margin-top: 2rem;
 }
@@ -913,7 +768,6 @@ main {
   line-height: 1.7;
 }
 
-/* Produktfilm längst ned */
 .product-video-section {
   margin-top: 3rem;
   padding-top: 2.5rem;
@@ -927,7 +781,6 @@ main {
 .video-intro {
   color: var(--text-muted);
   margin-bottom: 1.5rem;
-  max-width: 60ch;
 }
 
 .video-wrapper {
@@ -943,20 +796,261 @@ main {
   height: auto;
 }
 
-/* Om oss-sidan */
-.about-page {
-  padding-top: 2.5rem;
-  padding-bottom: 4rem;
+/* =========================================
+   9. VARUKORG, FORMULÄR, TACK-VY & MODAL
+   ========================================= */
+.cart-page {
+  padding: 2.5rem 1.25rem 4rem;
 }
 
-.about-page h1 {
-  margin-bottom: 1.75rem;
+.cart-page h1 {
+  margin-bottom: 1.5rem;
+}
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.cart-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--bg-surface);
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 0.75rem;
+  border-bottom: 0.0625rem solid var(--text-muted);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.cart-table img {
+  width: 4rem;
+  height: 4rem;
+  object-fit: contain;
+  background-color: var(--bg-page);
+  padding: 0.25rem;
+}
+
+/* Antalväljare och sopkorg inne i varukorgstabellen */
+.cart-qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.25rem;
+  background-color: var(--bg-page);
+}
+
+.cart-qty-btn {
+  min-width: 2rem;
+  min-height: 2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.cart-qty-control span {
+  min-width: 1.5rem;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.cart-remove-cell {
   text-align: center;
 }
 
+.cart-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 0.25rem;
+}
+
+.cart-remove-btn:hover {
+  color: #8b2e2e;
+  background-color: var(--bg-page);
+}
+
+/* Sammanställningsrutan till höger på desktop */
+.cart-summary-card {
+  background-color: var(--bg-surface);
+  padding: 1.5rem;
+  border-radius: 0.375rem;
+}
+
+.cart-summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.cart-summary-total {
+  font-size: 1.125rem;
+  padding-top: 0.75rem;
+  border-top: 0.0625rem solid var(--text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Leveransformuläret */
+.checkout-form {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  background-color: var(--bg-surface);
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.375rem;
+}
+
+.checkout-form h2 {
+  margin-bottom: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin-bottom: 1rem;
+}
+
+.form-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-main);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.375rem;
+}
+
+.form-field textarea {
+  resize: vertical;
+  min-height: 6rem;
+}
+
+.error-text {
+  min-height: 1.125rem;
+  font-size: 0.8125rem;
+  color: #8b2e2e;
+}
+
+.order-feedback {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--accent-forest);
+}
+
+/* Tack-vy som ersätter alert() efter slutförd beställning */
+.order-success {
+  max-width: 34rem;
+  margin: 2rem 0;
+  padding: 2rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-left: 0.1875rem solid var(--accent-forest);
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.order-success h2 {
+  margin-bottom: 0.75rem;
+}
+
+.order-success p {
+  margin-bottom: 1.5rem;
+  max-width: 60ch;
+}
+
+/* Modal som ersätter confirm() när jag klickar på Töm varukorg */
+.confirm-dialog {
+  max-width: 26rem;
+  width: calc(100% - 2rem);
+  padding: 1.75rem 1.5rem;
+  margin: auto;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  border: 0.0625rem solid var(--text-muted);
+  border-radius: 0.375rem;
+}
+
+.confirm-dialog::backdrop {
+  background-color: rgba(30, 29, 27, 0.55);
+}
+
+.confirm-dialog h2 {
+  margin-bottom: 0.5rem;
+}
+
+.confirm-dialog p {
+  margin-bottom: 1.5rem;
+  color: var(--text-muted);
+}
+
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cart-actions--under-table {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.cart-actions--under-table .btn-link {
+  margin: 0;
+}
+
+/* =========================================
+   10. OM OSS-SIDAN
+   ========================================= */
+.about-page {
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 2.5rem;
+}
+
 .about-media {
-  max-width: 48rem;
-  margin: 0 auto 2rem;
+  margin: 0;
 }
 
 .about-image {
@@ -966,21 +1060,33 @@ main {
   border-radius: 0.375rem;
 }
 
-.about-copy,
-.about-note {
-  max-width: 60ch;
-  margin: 0 auto 1.5rem;
+.about-copy {
+  text-align: left;
+}
+
+.about-copy h1 {
+  margin-bottom: 1rem;
   text-align: left;
 }
 
 .about-note {
+  max-width: 48rem;
+  margin: 0 auto;
+  text-align: left;
   background-color: var(--bg-surface);
   border-left: 0.1875rem solid var(--accent-forest);
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem 1.75rem;
   border-radius: 0 0.375rem 0.375rem 0;
 }
 
-/* Tillgänglighet: respektera minskad rörelse */
+.about-note h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+/* =========================================
+   11. TILLGÄNGLIGHET: MINSKAD RÖRELSE
+   ========================================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -994,7 +1100,7 @@ main {
 }
 
 /* =========================================
-   7. DESKTOP MEDIA QUERY (Från 48rem = 768px)
+   12. DESKTOP MEDIA QUERY (Från 48rem = 768px)
    ========================================= */
 @media (min-width: 48rem) {
   h1 {
@@ -1010,8 +1116,10 @@ main {
     display: none;
   }
 
+  /* Trekolumnsgrid så menyn alltid hamnar exakt i mitten */
   .site-header {
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     padding: 1.25rem 2rem;
   }
@@ -1022,6 +1130,7 @@ main {
 
   .brand-logo {
     order: 1;
+    justify-self: start;
     text-align: left;
   }
 
@@ -1031,8 +1140,9 @@ main {
     position: static;
     background-color: transparent;
     padding: 0;
-    margin-left: auto;
+    margin-left: 0;
     order: 2;
+    justify-self: center;
   }
 
   .nav-menu ul {
@@ -1049,7 +1159,8 @@ main {
 
   .cart-link {
     order: 3;
-    margin-left: 1.5rem;
+    justify-self: end;
+    margin-left: 0;
   }
 
   .hero {
@@ -1101,13 +1212,16 @@ main {
   }
 
   .page-header {
-    padding: 4rem 2rem 2rem;
+    padding: 3.5rem 2rem 1.5rem;
   }
 
-  /* Produktsida: 2 kolumner utan tomt glapp + optimal radlängd på 60ch */
+  .page-header + .featured-section {
+    padding-top: 1.5rem;
+  }
+
+  /* Produktsida: två kolumner med kompakt galleri */
   .product-page {
-    padding-top: 2.5rem;
-    padding-bottom: 4.5rem;
+    padding: 2.5rem 2rem 4.5rem;
   }
 
   .breadcrumb,
@@ -1123,7 +1237,10 @@ main {
     align-items: start;
   }
 
-  /* Centrera videosektionen, texten och spelaren på desktop */
+  .product-gallery {
+    max-width: 25rem;
+  }
+
   .product-video-section {
     text-align: center;
   }
@@ -1135,8 +1252,24 @@ main {
   .video-wrapper {
     margin: 0 auto;
   }
-  /* Gör galleriet mer kompakt på desktop så att hela huvudbilden och miniatyrerna syns samtidigt */
-  .product-gallery {
-    max-width: 25rem;
+
+  /* Varukorg: tabell/formulär till vänster, sammanställning till höger */
+  .cart-page {
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .cart-layout {
+    grid-template-columns: minmax(0, 1fr) 24rem;
+    gap: 2.5rem;
+  }
+
+  /* Om oss: bild och text bredvid varandra på desktop */
+  .about-page {
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5rem;
   }
 }
