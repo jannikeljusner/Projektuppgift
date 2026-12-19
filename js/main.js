@@ -246,11 +246,17 @@ if (checkoutForm !== null) {
 
       checkoutForm.reset();
 
-      // Dölj formuläret och visa tack-vyn
+      // Dölj formuläret och åtgärdsknapparna och visa tack-vyn
       checkoutForm.hidden = true;
       const cartActions = document.querySelector(".cart-actions");
       if (cartActions) {
         cartActions.hidden = true;
+      }
+      const underTableActions = document.querySelector(
+        ".cart-actions--under-table",
+      );
+      if (underTableActions) {
+        underTableActions.hidden = true;
       }
 
       if (orderSuccessSection && orderSuccessText) {
